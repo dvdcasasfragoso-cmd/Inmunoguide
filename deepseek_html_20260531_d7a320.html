@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>InmunoGuide PRO | Inmunodeficiencias y Terapia IGIV</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter profesional -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f6fc;
+            color: #133240;
+            line-height: 1.5;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0a3142 0%, #0f5c7a 100%);
+            color: white;
+            padding: 2rem 2rem 1.6rem;
+            text-align: center;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+        .hero h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .hero h1 i {
+            margin-right: 12px;
+            color: #ffd966;
+        }
+        .team-badge {
+            margin-top: 0.8rem;
+            background: rgba(255,255,255,0.12);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2.5rem;
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #cde0ec;
+            padding-bottom: 0.5rem;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1f5e7a;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-btn.active {
+            background: #136b8d;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .tab-content {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+        .tab-content.active-tab {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 1.8rem;
+        }
+        .card-header {
+            background: #f1f8fe;
+            padding: 1rem 1.4rem;
+            border-bottom: 2px solid #cce1ec;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #125e7c;
+        }
+        .card-body {
+            padding: 1.4rem;
+        }
+        .grid-2 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+        }
+        .grid-2 .card {
+            flex: 1;
+            min-width: 280px;
+            margin-bottom: 0;
+        }
+        .warning-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+        }
+        .warning-col {
+            flex: 1;
+            background: #fefefe;
+            border-radius: 1.2rem;
+        }
+        .warning-col h4 {
+            background: #e3f0f7;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .warning-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .warning-list li {
+            margin-bottom: 0.7rem;
+            padding-left: 1.8rem;
+            position: relative;
+            font-size: 0.92rem;
+        }
+        .warning-list li i {
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+            color: #e67e22;
+            font-size: 0.9rem;
+        }
+        .badge-pill {
+            background: #e3f0f5;
+            color: #0f6b8c;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #136b8d;
+            border: none;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        .calc-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            margin-bottom: 1rem;
+        }
+        .calc-field {
+            flex: 1;
+        }
+        .calc-field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1a5d78;
+        }
+        input, select {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 1rem;
+            border: 1px solid #cde0ec;
+            font-family: inherit;
+        }
+        .quiz-option {
+            background: #f8fafc;
+            border: 1px solid #d0e2ed;
+            border-radius: 1rem;
+            padding: 0.7rem;
+            margin: 0.6rem 0;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .quiz-option:hover {
+            background: #e3f0f7;
+        }
+        .feedback {
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 1rem;
+        }
+        .ref-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eef3fc;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #136b8d;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid #cde0e8;
+            padding: 1.5rem;
+        }
+        @media (max-width: 750px) {
+            .hero h1 { font-size: 1.8rem; }
+            .nav-tabs { justify-content: center; }
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: #e2edf2;
+        }
+        .source {
+            font-size: 0.7rem;
+            color: #4f7f96;
+            margin-top: 0.5rem;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <h1><i class="fas fa-shield-virus"></i> InmunoGuide PRO</h1>
+    <p>Diagnóstico, signos de alarma, inmunodeficiencias y terapia con inmunoglobulinas intravenosas</p>
+    <div class="team-badge"><i class="fas fa-user-md"></i> David Casas · Ángel Navi Contreras · Salvador Caudillo</div>
+</div>
+
+<div class="container">
+    <!-- Navegación de pestañas -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="tab1"><i class="fas fa-bell"></i> Signos Alarma + IDP</button>
+        <button class="tab-btn" data-tab="tab2"><i class="fas fa-syringe"></i> Terapia IGIV + Calculadora</button>
+        <button class="tab-btn" data-tab="tab3"><i class="fas fa-stethoscope"></i> Casos Clínicos / Quiz</button>
+        <button class="tab-btn" data-tab="tab4"><i class="fas fa-book"></i> Guías y Referencias</button>
+    </div>
+
+    <!-- PESTAÑA 1: Signos de alarma textuales según tablas 16-5 y 16-6 -->
+    <div id="tab1" class="tab-content active-tab">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-exclamation-triangle"></i> Signos de alarma de Inmunodeficiencias Primarias (Jeffrey Modell Foundation)</div>
+            <div class="card-body">
+                <div class="warning-grid">
+                    <!-- Tabla niños exactamente según IMG -->
+                    <div class="warning-col">
+                        <h4><i class="fas fa-child"></i> En niños</h4>
+                        <ul class="warning-list">
+                            <li><i class="fas fa-ear-deaf"></i> Cuatro o más infecciones óticas en un año.</li>
+                            <li><i class="fas fa-nose"></i> Dos o más infecciones en senos paranasales en un año.</li>
+                            <li><i class="fas fa-pills"></i> Dos o más meses con antibióticos sin resultado.</li>
+                            <li><i class="fas fa-lungs"></i> Dos o más neumonías en un año.</li>
+                            <li><i class="fas fa-allergies"></i> Infecciones recurrentes en piel u órganos internos.</li>
+                            <li><i class="fas fa-mouth"></i> Candidiasis oral o cutánea persistente después del año.</li>
+                            <li><i class="fas fa-virus"></i> Dos o más infecciones profundas/sistémicas graves.</li>
+                            <li><i class="fas fa-syringe"></i> Necesidad de usar antibióticos por vía intravenosa.</li>
+                            <li><i class="fas fa-weight-scale"></i> Incapacidad del niño para crecer o ganar peso.</li>
+                            <li><i class="fas fa-dna"></i> Historia familiar de inmunodeficiencia.</li>
+                        </ul>
+                        <div class="source">Fuente: Jeffrey Modell Foundation Medical Advisory Board, 2013. Tabla 16-5</div>
+                    </div>
+                    <!-- Tabla adultos exactamente según imagen -->
+                    <div class="warning-col">
+                        <h4><i class="fas fa-user"></i> En adultos</h4>
+                        <ul class="warning-list">
+                            <li><i class="fas fa-ear-deaf"></i> Dos o más otitis en un año.</li>
+                            <li><i class="fas fa-nose"></i> Dos o más infecciones en senos paranasales en un año sin alergia.</li>
+                            <li><i class="fas fa-lungs"></i> Dos o más neumonías por año.</li>
+                            <li><i class="fas fa-disease"></i> Diarrea crónica con pérdida de peso.</li>
+                            <li><i class="fas fa-virus"></i> Infecciones virales recurrentes (resfriado, herpes, verrugas, condiloma).</li>
+                            <li><i class="fas fa-syringe"></i> Necesidad de antibiótico intravenoso para eliminar las infecciones.</li>
+                            <li><i class="fas fa-hand-holding-heart"></i> Abscesos profundos recurrentes de piel u órganos internos.</li>
+                            <li><i class="fas fa-fill-drip"></i> Candidiasis persistente o infección por hongos de la piel u otro sitio.</li>
+                            <li><i class="fas fa-biohazard"></i> Infecciones con micobacterias normalmente no patógenas.</li>
+                            <li><i class="fas fa-dna"></i> Historia familiar de inmunodeficiencia.</li>
+                        </ul>
+                        <div class="source">Fuente: Jeffrey Modell Foundation Medical Advisory Board. Tabla 16-6</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-dna"></i> Tipos de inmunodeficiencias primarias más frecuentes</div>
+                <div class="card-body">
+                    <p><strong>Predominio humoral (70%):</strong></p>
+                    <ul>
+                        <li><strong>Agammaglobulinemia de Bruton (XLA):</strong> varones, ausencia de células B, IgG &lt;200 mg/dL, infecciones bacterianas desde lactantes.</li>
+                        <li><strong>Inmunodeficiencia común variable (CVID):</strong> hipogammaglobulinemia, fallo en respuesta vacunal, infecciones sinopulmonares y autoinmunidad.</li>
+                        <li><strong>Déficit selectivo de IgA:</strong> el más común, riesgo de infecciones leves y alergia.</li>
+                        <li><strong>Déficit de subclases IgG:</strong> infecciones respiratorias recurrentes.</li>
+                    </ul>
+                    <p><strong>Defectos combinados:</strong> síndrome Hiper IgM, síndrome Wiskott-Aldrich, inmunodeficiencia combinada grave (SCID).</p>
+                    <hr>
+                    <p><i class="fas fa-hospital-user"></i> <strong>¿Con quién acudir?</strong> Inmunólogo clínico o alergólogo pediatra/adulto. Estudios: inmunoglobulinas séricas (IgG, IgA, IgM), subpoblaciones linfocitarias, respuesta a vacunas.</p>
+                    <p><span class="badge-pill"><i class="fas fa-syringe"></i> <strong>Tratamiento recomendado:</strong> Terapia de reemplazo con IGIV (400-600 mg/kg cada 3-4 semanas). En defectos graves: trasplante de células madre hematopoyéticas.</span></p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chalkboard-user"></i> Integración: Anticuerpos e inmunoglobulinas</div>
+                <div class="card-body">
+                    <p>La terapia de reemplazo con inmunoglobulinas aporta anticuerpos IgG específicos frente a patógenos (polivalentes). Mecanismos: opsonización, neutralización de toxinas, modulación de la respuesta inmune (bloqueo FcRn, anticuerpos antiidiotipo). En pacientes con hipogammaglobulinemia, la IGIV restaura la inmunidad humoral y previene infecciones graves.</p>
+                    <div class="badge-pill"><i class="fas fa-chart-line"></i> Eficacia probada: disminución de neumonías y hospitalizaciones en XLA y CVID.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 2: Terapia IGIV completa + calculadora de dosis -->
+    <div id="tab2" class="tab-content">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-calculator"></i> Calculadora de dosis de Inmunoglobulina (reemplazo / inmunomodulación)</div>
+            <div class="card-body">
+                <div class="calc-group">
+                    <div class="calc-field"><label><i class="fas fa-weight-scale"></i> Peso (kg)</label><input type="number" id="peso" value="70" step="1"></div>
+                    <div class="calc-field"><label><i class="fas fa-calendar-alt"></i> Edad (años)</label><input type="number" id="edad" value="35"></div>
+                    <div class="calc-field"><label><i class="fas fa-venus-mars"></i> Género</label><select id="genero"><option>Femenino</option><option>Masculino</option></select></div>
+                    <div class="calc-field"><label><i class="fas fa-prescription-bottle"></i> Indicación</label><select id="tipoDosis"><option value="reemplazo">Reemplazo (400-600 mg/kg) estándar 500 mg/kg</option><option value="inmunomodulador">Inmunomodulador (2 g/kg)</option><option value="intermedio">Antiinflamatorio (1 g/kg)</option></select></div>
+                </div>
+                <button id="calcularDosisBtn" class="btn-primary"><i class="fas fa-chart-simple"></i> Calcular dosis mensual</button>
+                <div id="resultadoDosis" style="margin-top: 1rem; background: #eaf4f9; padding: 0.8rem; border-radius: 1rem;">
+                    <strong>Resultado:</strong> Dosis de reemplazo: <span id="dosisGramos">35.0</span> gramos (aprox. <span id="dosisMl">350</span> mL de IGIV al 10%). Frecuencia: cada 3-4 semanas.
+                </div>
+                <div class="badge-pill" style="margin-top:0.5rem"><i class="fas fa-info-circle"></i> Nota: Ajustar según niveles séricos de IgG y respuesta clínica. Siempre individualizar.</div>
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-info-circle"></i> Terapia IGIV: aspectos clave</div>
+                <div class="card-body">
+                    <p><strong>Obtención:</strong> Plasma de donadores sanos (>10,000 donantes por lote) → fraccionamiento con etanol frío, pasteurización, ultrafiltración. IgG >95%, trazas IgA.</p>
+                    <p><strong>Vías de administración:</strong> Intravenosa (niveles rápidos, entorno hospitalario), Subcutánea (domiciliaria, niveles estables), Intramuscular (en desuso por bajo volumen y dolor).</p>
+                    <p><strong>Efectos adversos comunes:</strong> cefalea, náusea, fiebre, escalofríos, fatiga. Prevención: disminuir velocidad de infusión y premedicar con antihistamínicos y antipiréticos. Reacciones anafilácticas raras (suspender infusión).</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-tablets"></i> Marcas de IGIV en México e internacional</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Privigen®</strong> (CSL Behring) – IV 10% – costo aprox $13,000-22,000 MXN por 10 g.</li>
+                        <li><strong>Gammagard® / Flebogamma®</strong> (Grifols) – desde $9,000-18,000 MXN por 5 g.</li>
+                        <li><strong>Octagam®</strong> (Octapharma) – internacional: 70-150 USD/g.</li>
+                        <li><strong>Subcutánea: Hizentra®</strong> (CSL Behring) – mayor autonomía.</li>
+                    </ul>
+                    <p><i class="fas fa-chart-line"></i> Costo mensual de reemplazo (70 kg, ~35g): en sector privado $60,000 - $100,000 MXN. En instituciones públicas suele incluirse en esquemas de inmunodeficiencia.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 3: Casos clínicos interactivos (quiz) -->
+    <div id="tab3" class="tab-content">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-puzzle-piece"></i> Estudio de casos clínicos (seleccione la respuesta correcta)</div>
+            <div class="card-body">
+                <div id="quizArea">
+                    <p><strong>Caso 1:</strong> Niño de 2 años con 4 neumonías, 2 meningitis por neumococo, ausencia de amígdalas, IgG sérica 80 mg/dL. ¿Diagnóstico y tratamiento principal?</p>
+                    <div class="quiz-option" data-quiz="1" data-correct="0">A) Agammaglobulinemia de Bruton – Terapia de reemplazo con IGIV y antibióticos agudos.</div>
+                    <div class="quiz-option" data-quiz="1" data-correct="1">B) Inmunodeficiencia común variable – profilaxis antibiótica.</div>
+                    <div class="quiz-option" data-quiz="1" data-correct="2">C) Déficit de IgA – solo medidas sintomáticas.</div>
+                    <div id="feedback1" class="feedback"></div>
+                </div>
+                <hr>
+                <div id="quizArea2">
+                    <p><strong>Caso 2:</strong> Mujer 38 años, sinusitis recurrente, bronquiectasias, IgG 450 mg/dL, IgA baja, células B memoria disminuidas. ¿Cuál es la actitud terapéutica correcta?</p>
+                    <div class="quiz-option" data-quiz="2" data-correct="0">A) Inmunoglobulina intravenosa dosis de reemplazo 400-600 mg/kg cada 3-4 semanas (CVID).</div>
+                    <div class="quiz-option" data-quiz="2" data-correct="1">B) No requiere inmunoglobulina, solo vacunas antineumocócicas.</div>
+                    <div class="quiz-option" data-quiz="2" data-correct="2">C) Corticoides de altas dosis.</div>
+                    <div id="feedback2" class="feedback"></div>
+                </div>
+                <hr>
+                <div id="quizArea3">
+                    <p><strong>Caso 3:</strong> Varón 7 años, eczema severo, trombocitopenia, infecciones a repetición, IgM elevada, IgG baja. ¿Síndrome y tratamiento definitivo?</p>
+                    <div class="quiz-option" data-quiz="3" data-correct="0">A) Síndrome Wiskott-Aldrich – IGIV + trasplante de médula ósea como terapia curativa.</div>
+                    <div class="quiz-option" data-quiz="3" data-correct="1">B) Ataxia-telangiectasia – inmunoglobulina y fisioterapia.</div>
+                    <div class="quiz-option" data-quiz="3" data-correct="2">C) Hiper IgM – solo antibióticos.</div>
+                    <div id="feedback3" class="feedback"></div>
+                </div>
+                <button id="resetQuizBtn" class="btn-primary"><i class="fas fa-redo-alt"></i> Reiniciar respuestas</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fas fa-microscope"></i> Relación con el capítulo de anticuerpos</div>
+            <div class="card-body">
+                <p>Los pacientes con inmunodeficiencias humorales carecen de anticuerpos protectores. La IGIV proporciona anticuerpos IgG policlonales, neutraliza patógenos y actúa como terapia inmunomoduladora (bloqueo de receptores Fc, anticuerpos antiidiotipo, regulación de citocinas). Es el pilar en agammaglobulinemia y CVID, disminuyendo infecciones graves y daño pulmonar.</p>
+                <div class="badge-pill"><i class="fas fa-dna"></i> Integración molecular: La infusión de IgG restaura la inmunidad adaptativa humoral.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 4: Referencias Bibliográficas -->
+    <div id="tab4" class="tab-content">
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-hand-holding-heart"></i> FUMENI (México)</div>
+                <div class="card-body"><p>Fundación Mexicana de Inmunodeficiencias Primarias. Información para médicos y pacientes sobre diagnóstico, derechos y tratamiento en México.</p><a href="https://fumeni.org.mx/" target="_blank" class="ref-link"><i class="fas fa-external-link-alt"></i> Visitar FUMENI</a></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-globe"></i> Jeffrey Modell Foundation</div>
+                <div class="card-body"><p>Centros de excelencia, materiales educativos y los "10 signos de alarma" para diagnóstico precoz de IDP.</p><a href="https://www.jeffreymodellfoundation.org/" target="_blank" class="ref-link"><i class="fas fa-external-link-alt"></i> Visitar JMF</a></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-shield-virus"></i> Immune Deficiency Foundation</div>
+                <div class="card-body"><p>Guías clínicas actualizadas, uso de inmunoglobulinas, webinars para especialistas.</p><a href="https://primaryimmune.org/" target="_blank" class="ref-link"><i class="fas fa-external-link-alt"></i> primaryimmune.org</a></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fas fa-file-alt"></i> Material base: Práctica 9 Inmunología</div>
+            <div class="card-body"><p>Basado en documento "Uso de inmunoglobulinas en terapia de reemplazo e inmunomodulación". Recomendaciones: velocidad de infusión controlada, premedicación, monitorización de niveles séricos. Mecanismos: neutralización de anafilotoxinas, bloqueo FcRn y modulación de citocinas antiinflamatorias.</p></div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-dna"></i> Herramienta interactiva para profesionales de la salud – Basada en guías internacionales y documento académico.  
+        <br>© David Casas, Ángel Navi Contreras, Salvador Caudillo.  
+        <br><strong><i class="fas fa-user-check"></i> Revisado por Dr. Noé Macías Segura, Inmunología UANL</strong>
+    </footer>
+</div>
+
+<script>
+    // TABS
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    function activateTab(tabId) {
+        contents.forEach(c => c.classList.remove('active-tab'));
+        document.getElementById(tabId).classList.add('active-tab');
+        tabs.forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+    }
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.getAttribute('data-tab')));
+    });
+
+    // CALCULADORA DE DOSIS
+    const calcularBtn = document.getElementById('calcularDosisBtn');
+    const pesoInput = document.getElementById('peso');
+    const tipoDosis = document.getElementById('tipoDosis');
+    const spanGramos = document.getElementById('dosisGramos');
+    const spanMl = document.getElementById('dosisMl');
+    function calcularDosis() {
+        let peso = parseFloat(pesoInput.value);
+        if (isNaN(peso) || peso <= 0) peso = 70;
+        let factor = 0.5; // estándar reemplazo 500 mg/kg
+        const sel = tipoDosis.value;
+        if (sel === 'inmunomodulador') factor = 2.0;
+        else if (sel === 'intermedio') factor = 1.0;
+        else factor = 0.5;
+        let gramos = peso * factor;
+        let ml = (gramos / 0.1); // concentración 10% -> 0.1 g/mL
+        spanGramos.innerText = gramos.toFixed(1);
+        spanMl.innerText = Math.round(ml);
+    }
+    calcularBtn.addEventListener('click', calcularDosis);
+    calcularDosis();
+
+    // QUIZ LÓGICA
+    const answers = {
+        1: { correct: 0, feedback: "✅ Correcto: Agammaglobulinemia de Bruton (XLA). Terapia de reemplazo con IGIV es estándar. La ausencia de células B e infecciones graves orientan." },
+        2: { correct: 0, feedback: "✅ Correcto: CVID con hipogammaglobulinemia y bronquiectasias. La IGIV de reemplazo está indicada." },
+        3: { correct: 0, feedback: "✅ Correcto: Síndrome Wiskott-Aldrich: eczema, trombocitopenia, infecciones. El tratamiento de base es IGIV y trasplante de progenitores hematopoyéticos." }
+    };
+    const wrongFeedback = {
+        1: "❌ Incorrecto. La presentación con infecciones graves desde lactante, ausencia de amígdalas e IgG muy baja es XLA. La terapia es IGIV de reemplazo.",
+        2: "❌ Incorrecto. La paciente cumple criterios de inmunodeficiencia común variable con déficit de anticuerpos, necesita IGIV de reemplazo.",
+        3: "❌ Incorrecto. La triada eczema-trombocitopenia-infecciones con IgM elevada corresponde a Wiskott-Aldrich, requiere IGIV y trasplante."
+    };
+    function setupQuiz(containerId, feedbackId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const options = container.querySelectorAll('.quiz-option');
+        options.forEach(opt => {
+            opt.addEventListener('click', function() {
+                const qNumber = parseInt(this.getAttribute('data-quiz'));
+                const isCorrect = (parseInt(this.getAttribute('data-correct')) === answers[qNumber].correct);
+                const feedbackDiv = document.getElementById(feedbackId);
+                if (isCorrect) {
+                    feedbackDiv.innerHTML = `<div style="background:#dff0e1; padding:0.6rem; border-radius:1rem;">${answers[qNumber].feedback}</div>`;
+                } else {
+                    feedbackDiv.innerHTML = `<div style="background:#ffe6e5; padding:0.6rem; border-radius:1rem;">${wrongFeedback[qNumber] || "Respuesta incorrecta, revise los conceptos."}</div>`;
+                }
+                options.forEach(o => o.style.opacity = "0.7");
+                this.style.opacity = "1";
+            });
+        });
+    }
+    setupQuiz('quizArea', 'feedback1');
+    setupQuiz('quizArea2', 'feedback2');
+    setupQuiz('quizArea3', 'feedback3');
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+        document.querySelectorAll('.feedback').forEach(fb => fb.innerHTML = '');
+        document.querySelectorAll('.quiz-option').forEach(opt => opt.style.opacity = "1");
+    });
+</script>
+</body>
+</html>
